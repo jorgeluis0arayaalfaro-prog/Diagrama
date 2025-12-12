@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama de Flujo: Análisis Completo</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'base',
+            flowchart: { curve: 'basis', padding: 30 },
+            themeVariables: { primaryColor: '#e3f2fd', edgeLabelBackground: '#ffffff' },
+            securityLevel: 'loose'
+        });
+    </script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f7f6; padding: 10px; }
+        h1 { text-align: center; color: #333; }
+        p.instruct { text-align: center; color: #666; font-size: 0.9em; margin-bottom: 20px;}
+
+        /* Contenedor con scroll */
+        .diagram-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        /* Ventana Emergente */
+        #popup {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 380px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 0 1000px rgba(0,0,0,0.5);
+            z-index: 1000;
+            border-left: 8px solid #00cec9;
+        }
+        .pop-head { background: #f8f9fa; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; }
+        .pop-body { padding: 20px; color: #444; line-height: 1.5; font-size: 0.95em; }
+        .close-btn { background: #ff7675; color: white; border: none; width: 25px; height: 25px; border-radius: 50%; cursor: pointer; }
+        
+        /* Estilos de botones de línea */
+        .node.btn rect, .node.btn circle { fill: #fff !important; stroke: #aaa !important; stroke-dasharray: 2 2; }
+        .node.btn span { color: #888 !important; font-size: 0.8em !important; font-weight: bold; }
+        
+        /* Cursor interactivo */
+        .node { cursor: pointer !important; }
+        .node:hover { filter: brightness(0.9); transition: 0.2s; }
+    </style>
+</head>
+<body>
+
+    <h1>Diagrama de Flujo: Lavado de Ropa</h1>
+    <p class="instruct">👇 Haz clic en <strong>CUALQUIER ELEMENTO</strong> (cuadros o botones <code>?</code> en las líneas) para ver su explicación.</p>
+
+    <div class="diagram-box">
+        <div class="mermaid">
+        flowchart TD
+            %% ESTILOS
+            classDef actividad fill:#bbdefb,stroke:#1e88e5,stroke-width:2px;
+            classDef decision fill:#e1bee7,stroke:#8e24aa,stroke-width:2px;
+            classDef input fill:#ffe0b2,stroke:#fb8c00,stroke-width:2px;
+            classDef compleja fill:#c5cae9,stroke:#303f9f,stroke-width:4px;
+            classDef terminal fill:#eeeeee,stroke:#333,stroke-width:2px,rx:10,ry:10;
+            classDef btn fill:#fff,stroke:#666,stroke-width:1px,rx:20,ry:20;
+
+            %% NODOS PRINCIPALES
+            Inicio(Inicio):::terminal
+            Fin(Fin):::terminal
+
+            In_Cesto[/"Cesto de Ropa"/]:::input
+            In_Jabon[/"Detergente"/]:::input
+            In_Suavi[/"Suavizante"/]:::input
+            In_Pinzas[/"Pinzas"/]:::input
+
+            Paso1[Clasificar Ropa]:::actividad
+            Paso2[Revisar Bolsillos]:::actividad
+            Paso3[Vaciar Objetos]:::actividad
+            Paso4[Cargar Lavadora]:::actividad
+            Paso5[Configurar Ciclo]:::actividad
+            Paso6[Lavando...]:::actividad
+            Paso7[Centrifugar Extra]:::actividad
+            Paso8[Usar Secadora]:::actividad
+            Paso9[Tender al Sol]:::actividad
+            Paso10[Recoger]:::actividad
+            Paso11[Doblar]:::actividad
+            Paso12[Guardar]:::actividad
+            
+            Sub_Plancha[[Planchar Camisas]]:::compleja
+
+            Dec_Bolsillo{"Bolsillos vacios?"}:::decision
+            Dec_Espuma{"Exceso espuma?"}:::decision
+            Dec_Sol{"Hace Sol?"}:::decision
+            Dec_Seca{"Ropa Seca?"}:::decision
+            Dec_Arruga{"Necesita plancha?"}:::decision
+
+            %% --- BOTONES DE LÍNEA (INTERMEDIARIOS) ---
+            %% L = Línea Normal, LI = Linea Input, LR = Retroceso, LA = Avance
+            
+            L_Inicio(<strong>?</strong>):::btn
+            L_In1(<strong>?</strong>):::btn
+            L_1(<strong>?</strong>):::btn
+            L_2(<strong>?</strong>):::btn
+            
+            L_Ret1(<strong>?</strong>):::btn
+            L_Ret2(<strong>?</strong>):::btn
+            
+            L_3(<strong>?</strong>):::btn
+            L_4(<strong>?</strong>):::btn
+            L_In2(<strong>?</strong>):::btn
+            L_In3(<strong>?</strong>):::btn
+            
+            L_5(<strong>?</strong>):::btn
+            L_6(<strong>?</strong>):::btn
+            
+            L_Ret3(<strong>?</strong>):::btn
+            L_Ret4(<strong>?</strong>):::btn
+            
+            L_7(<strong>?</strong>):::btn
+            L_8(<strong>?</strong>):::btn
+            L_Av1(<strong>?</strong>):::btn
+            L_In4(<strong>?</strong>):::btn
+            
+            L_9(<strong>?</strong>):::btn
+            L_10(<strong>?</strong>):::btn
+            
+            L_Ret5(<strong>?</strong>):::btn
+            
+            L_11(<strong>?</strong>):::btn
+            L_12(<strong>?</strong>):::btn
+            L_13(<strong>?</strong>):::btn
+            
+            L_Av2(<strong>?</strong>):::btn
+            L_14(<strong>?</strong>):::btn
+            L_15(<strong>?</strong>):::btn
+            L_Fin(<strong>?</strong>):::btn
+
+
+            %% --- CONEXIONES CON INTERRUPTORES ---
+
+            Inicio --> L_Inicio --> Paso1
+            
+            In_Cesto -.- L_In1 -.-> Paso1
+
+            Paso1 --> L_1 --> Paso2
+            Paso2 --> L_2 --> Dec_Bolsillo
+
+            %% Retroceso 1
+            Dec_Bolsillo -- "No" --> L_Ret1 --> Paso3
+            Paso3 --> L_Ret2 --> Paso2
+
+            %% Avance Normal
+            Dec_Bolsillo -- "Si" --> L_3 --> Paso4
+            Paso4 --> L_4 --> Paso5
+            
+            In_Jabon -.- L_In2 -.-> Paso5
+            In_Suavi -.- L_In3 -.-> Paso5
+
+            Paso5 --> L_5 --> Paso6
+            Paso6 --> L_6 --> Dec_Espuma
+
+            %% Retroceso 2
+            Dec_Espuma -- "Si" --> L_Ret3 --> Paso7
+            Paso7 --> L_Ret4 --> Paso6
+
+            Dec_Espuma -- "No" --> L_7 --> Dec_Sol
+
+            %% Alternativa (Derecha/Avance)
+            Dec_Sol -- "Si" --> L_Av1 --> Paso9
+            In_Pinzas -.- L_In4 -.-> Paso9
+
+            %% Normal (Abajo)
+            Dec_Sol -- "No" --> L_8 --> Paso8
+
+            %% Unificación
+            Paso8 --> L_9 --> Dec_Seca
+            Paso9 --> L_10 --> Dec_Seca
+
+            %% Bucle Secado
+            Dec_Seca -- "No" --> L_Ret5 --> Paso8
+            
+            Dec_Seca -- "Si" --> L_11 --> Paso10
+            Paso10 --> L_12 --> Paso11
+            Paso11 --> L_13 --> Dec_Arruga
+
+            %% Salto Final (Avance)
+            Dec_Arruga -- "No" --> L_Av2 --> Paso12
+            
+            %% Subproceso
+            Dec_Arruga -- "Si" --> L_14 --> Sub_Plancha
+            Sub_Plancha --> L_15 --> Paso12
+
+            Paso12 --> L_Fin --> Fin
+
+            %% --- CLICS (Mapeo masivo) ---
+            %% Clics en NODOS
+            click Inicio call pop("terminal")
+            click Fin call pop("terminal")
+            click Paso1 call pop("actividad")
+            click Paso2 call pop("actividad")
+            click Paso3 call pop("actividad")
+            click Paso4 call pop("actividad")
+            click Paso5 call pop("actividad")
+            click Paso6 call pop("actividad")
+            click Paso7 call pop("actividad")
+            click Paso8 call pop("actividad")
+            click Paso9 call pop("actividad")
+            click Paso10 call pop("actividad")
+            click Paso11 call pop("actividad")
+            click Paso12 call pop("actividad")
+            click Dec_Bolsillo call pop("decision")
+            click Dec_Espuma call pop("decision")
+            click Dec_Sol call pop("decision")
+            click Dec_Seca call pop("decision")
+            click Dec_Arruga call pop("decision")
+            click Sub_Plancha call pop("compleja")
+            click In_Cesto call pop("input")
+            click In_Jabon call pop("input")
+            click In_Suavi call pop("input")
+            click In_Pinzas call pop("input")
+
+            %% Clics en LINEAS
+            click L_Inicio call pop("recta")
+            click L_1 call pop("recta")
+            click L_2 call pop("recta")
+            click L_3 call pop("recta")
+            click L_4 call pop("recta")
+            click L_5 call pop("recta")
+            click L_6 call pop("recta")
+            click L_7 call pop("recta")
+            click L_8 call pop("recta")
+            click L_9 call pop("recta")
+            click L_10 call pop("recta")
+            click L_11 call pop("recta")
+            click L_12 call pop("recta")
+            click L_13 call pop("recta")
+            click L_14 call pop("recta")
+            click L_15 call pop("recta")
+            click L_Fin call pop("recta")
+
+            click L_In1 call pop("punteada")
+            click L_In2 call pop("punteada")
+            click L_In3 call pop("punteada")
+            click L_In4 call pop("punteada")
+
+            click L_Ret1 call pop("retroceso")
+            click L_Ret2 call pop("retroceso")
+            click L_Ret3 call pop("retroceso")
+            click L_Ret4 call pop("retroceso")
+            click L_Ret5 call pop("retroceso")
+
+            click L_Av1 call pop("avance")
+            click L_Av2 call pop("avance")
+        </div>
+    </div>
+
+    <div id="popup">
+        <div class="pop-head">
+            <h3 id="t">Título</h3>
+            <button class="close-btn" onclick="c()">X</button>
+        </div>
+        <div class="pop-body" id="c">Contenido</div>
+    </div>
+
+    <script>
+        const db = {
+            // SÍMBOLOS (Textos limpios)
+            "actividad": { t: "Rectángulo (Actividad)", c: "Representa una operación, tarea o acción. El texto debe ir siempre redactado usando un verbo en infinitivo." },
+            "decision": { t: "Rombo (Decisión)", c: "Representa una pregunta o punto de decisión. Solo admite dos respuestas posibles: SÍ o NO." },
+            "input": { t: "Paralelogramo (Entrada)", c: "Representa la entrada de información o materiales necesarios (Inputs) para realizar la tarea." },
+            "compleja": { t: "Rectángulo Doble (Subproceso)", c: "Indica una actividad compleja. Significa que el detalle de cómo se hace esto está explicado en otro diagrama aparte." },
+            "terminal": { t: "Terminador (Inicio/Fin)", c: "Marca los límites exactos del proceso. Recuerda: solo puede haber UN inicio y UN fin por diagrama." },
+            
+            // LÍNEAS (Textos limpios)
+            "recta": { t: "Línea Continua (Secuencia)", c: "Indica el flujo normal del tiempo ('después de esto, va esto'). La secuencia principal debe descender verticalmente." },
+            "punteada": { t: "Línea Discontinua (Entrada)", c: "Se usa para diferenciar los materiales del tiempo. Indica que un objeto 'entra' a la actividad, pero no es el paso siguiente." },
+            "retroceso": { t: "Línea de Retroceso (Izquierda)", c: "Sube por el lado izquierdo (sentido antihorario). Indica corrección de errores, bucles de repetición o re-procesos." },
+            "avance": { t: "Línea de Avance (Derecha)", c: "Baja por el lado derecho. Indica un 'salto hacia adelante' o camino alternativo que permite omitir pasos (atajos)." }
+        };
+
+        window.pop = function(id) {
+            const d = db[id];
+            document.getElementById('t').innerText = d.t;
+            document.getElementById('c').innerHTML = d.c;
+            document.getElementById('popup').style.display = 'block';
+        };
+
+        window.c = function() {
+            document.getElementById('popup').style.display = 'none';
+        };
+    </script>
+
+</body>
+</html>
